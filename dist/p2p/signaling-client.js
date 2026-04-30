@@ -27,7 +27,7 @@ export class SignalingClient {
     constructor(config = {}) {
         this.config = {
             ...{
-                signalingServerUrl: 'wss://jiademin2688.top/socket.io/',
+                signalingServerUrl: 'wss://jiademin2688.top',
                 roomId: 'test_room_123',
                 userId: '',
                 autoReconnect: true,
@@ -55,7 +55,7 @@ export class SignalingClient {
             this.shouldStopReconnecting = false;
             console.log(`[Signaling] 正在连接到信令服务器: ${this.config.signalingServerUrl}`);
             this.socket = io(this.config.signalingServerUrl, {
-                transports: ['polling', 'websocket'],
+                transports: ['websocket', 'polling'], // 优先使用 websocket（与Python一致）
                 reconnection: false, // 禁用内置重连，使用自定义逻辑
                 timeout: 10000,
             });
@@ -77,6 +77,9 @@ export class SignalingClient {
             this.connectionState = 'connected';
             this.reconnectAttempts = 0;
             this.currentReconnectDelay = this.config.reconnectDelay;
+            // 等待一小段时间确保 handle_connect 回调完成
+            // （join-room 和 authenticate 需要在连接后按序执行）
+            await new Promise(resolve => setTimeout(resolve, 200));
             // 自动加入房间和认证
             await this.joinRoom(this.config.roomId, this.config.userId);
             await this.authenticate(this.config.userId);
@@ -125,6 +128,7 @@ export class SignalingClient {
     }
     /**
      * 加入房间
+     * 参照Python: await self.sio.emit('join-room', {'roomId': room_id, 'userId': user_id})
      */
     async joinRoom(roomId, userId) {
         if (!this.socket?.connected) {
@@ -134,55 +138,32 @@ export class SignalingClient {
             console.log(`[Signaling] 已在房间中: ${roomId}`);
             return;
         }
-        return new Promise((resolve, reject) => {
-            console.log(`[Signaling] 📤 发送加入房间请求: roomId=${roomId}, userId=${userId}`);
-            this.socket.emit('join-room', { roomId, userId }, (response) => {
-                if (response instanceof Error) {
-                    reject(response);
-                }
-                else {
-                    this.joinedRoom = true;
-                    console.log(`[Signaling] ✅ 成功加入房间: ${roomId}`);
-                    resolve(response);
-                }
-            });
-            // 超时处理
-            setTimeout(() => {
-                if (!this.joinedRoom) {
-                    reject(new Error('加入房间超时'));
-                }
-            }, 5000);
-        });
+        console.log(`[Signaling] 📤 发送加入房间请求: roomId=${roomId}, userId=${userId}`);
+        // 使用简单 emit（与Python一致，不依赖回调）
+        this.socket.emit('join-room', { roomId, userId });
+        // 等待服务端响应
+        await new Promise(resolve => setTimeout(resolve, 300));
+        this.joinedRoom = true;
+        console.log(`[Signaling] ✅ 已发送加入房间请求: ${roomId}`);
     }
     /**
-     * 认证
+     * 认证（必须在join-room之后！）
+     * 参照Python: await self.sio.emit('authenticate', {'userId': user_id, 'token': '...'})
      */
     async authenticate(userId) {
         if (!this.socket?.connected) {
             throw new Error('Socket未连接，无法认证');
         }
-        return new Promise((resolve, reject) => {
-            console.log(`[Signaling] 📤 发送认证请求: userId=${userId}`);
-            this.socket.emit('authenticate', {
-                userId,
-                token: 'optional_token'
-            }, (response) => {
-                if (response instanceof Error) {
-                    reject(response);
-                }
-                else {
-                    this.authenticated = true;
-                    console.log(`[Signaling] ✅ 认证成功: ${userId}`);
-                    resolve(response);
-                }
-            });
-            // 超时处理
-            setTimeout(() => {
-                if (!this.authenticated) {
-                    reject(new Error('认证超时'));
-                }
-            }, 5000);
+        console.log(`[Signaling] 📤 发送认证请求: userId=${userId}`);
+        // 使用简单 emit（与Python一致，不依赖回调）
+        this.socket.emit('authenticate', {
+            userId,
+            token: 'optional_token'
         });
+        // 等待服务端响应
+        await new Promise(resolve => setTimeout(resolve, 300));
+        this.authenticated = true;
+        console.log(`[Signaling] ✅ 已发送认证请求: ${userId}`);
     }
     /**
      * 发送事件到服务器

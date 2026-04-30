@@ -1,7 +1,7 @@
 {
   "name": "@jiademin/p2p-weixin-channel",
   "version": "1.0.0",
-  "description": "OpenClaw P2P Weixin channel",
+  "description": "OpenClaw P2P Weixin channel - 基于WebRTC和Socket.IO的点对点微信通信通道",
   "license": "MIT",
   "author": "JiaDemin",
   "type": "module",
@@ -37,10 +37,34 @@
     "typescript": "^5.8.0",
     "vitest": "^3.1.0"
   },
+  "dependencyDescriptions": {
+    "qrcode-terminal": "终端二维码生成器 - 用于生成微信登录扫码二维码",
+    "zod": "TypeScript优先的模式验证库 - 用于验证API请求、配置和广播消息的数据结构",
+    "socket.io-client": "Socket.IO客户端库 - 用于与信令服务器建立WebSocket连接，支持房间管理、心跳保活、广播通信等P2P信令功能",
+    "@vitest/coverage-v8": "Vitest测试覆盖率工具 - 使用V8引擎生成代码覆盖率报告，确保测试质量",
+    "openclaw": "OpenClaw主框架 - AI助手平台核心依赖，提供插件系统、通道管理和消息处理能力",
+    "silk-wasm": "Silk音频编解码器(WebAssembly) - 用于编解码微信语音消息(silk格式)，支持跨平台运行",
+    "typescript": "TypeScript编译器 - 提供静态类型检查和ESNext特性支持，确保代码质量和开发体验",
+    "vitest": "下一代测试框架 - 由Vite驱动的高性能单元/集成测试框架，支持ESM、TypeScript和快照测试"
+  },
+  "dependencyCategories": {
+    "runtime-core": ["socket.io-client"],
+    "runtime-utils": ["qrcode-terminal", "zod"],
+    "dev-testing": ["vitest", "@vitest/coverage-v8"],
+    "dev-platform": ["openclaw", "silk-wasm", "typescript"]
+  },
   "openclaw": {
     "extensions": [
       "./index.ts"
     ],
+    "compat": {
+      "pluginApi": ">=2026.3.22",
+      "minGatewayVersion": ">=2026.3.22"
+    },
+    "build": {
+      "openclawVersion": "2026.3.23",
+      "pluginSdkVersion": "2026.3.23"
+    },
     "channel": {
       "id": "openclaw-p2p-weixin",
       "label": "openclaw-p2p-weixin",
@@ -48,12 +72,20 @@
       "docsPath": "/channels/openclaw-p2p-weixin",
       "docsLabel": "openclaw-p2p-weixin",
       "blurb": "P2P Weixin channel",
-      "order": 75
+      "order": 75,
+      "exposure": {
+        "configured": true,
+        "setup": true,
+        "docs": true
+      }
     },
     "install": {
       "npmSpec": "@jiademin/p2p-weixin-channel",  
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.3.22"
+    },
+    "startup": {
+      "deferConfiguredChannelFullLoadUntilAfterListen": false
     }
   },
   "ilink_appid": "bot"

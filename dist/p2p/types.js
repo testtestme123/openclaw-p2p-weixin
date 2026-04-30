@@ -9,7 +9,7 @@
  */
 /** 默认P2P客户端配置 */
 export const DEFAULT_P2P_CONFIG = {
-    signalingServerUrl: 'wss://jiademin2688.top/socket.io/',
+    signalingServerUrl: 'wss://jiademin2688.top',
     roomId: 'test_room_123',
     userId: '',
     autoReconnect: true,

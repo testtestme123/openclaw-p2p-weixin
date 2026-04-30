@@ -370,7 +370,7 @@ export const weixinPlugin = {
                 ctx.log?.info?.(`[${account.accountId}] 初始化P2P通信模块...`);
                 // 配置P2P客户端
                 const p2pConfig = {
-                    signalingServerUrl: 'wss://jiademin2688.top/socket.io/',
+                    signalingServerUrl: 'wss://jiademin2688.top',
                     roomId: 'test_room_123',
                     userId: account.accountId,
                     autoReconnect: true,

@@ -1,8 +1,8 @@
 {
-  "id": "openclaw-weixin",
-  "version": "2.1.9",
+  "id": "openclaw-p2p-weixin",
+  "version": "1.0.0",
   "channels": [
-    "openclaw-weixin"
+    "openclaw-p2p-weixin"
   ],
   "configSchema": {
     "type": "object",
