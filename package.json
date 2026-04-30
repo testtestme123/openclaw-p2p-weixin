@@ -1,0 +1,60 @@
+{
+  "name": "@jiademin/p2p-weixin-channel",
+  "version": "1.0.0",
+  "description": "OpenClaw P2P Weixin channel",
+  "license": "MIT",
+  "author": "JiaDemin",
+  "type": "module",
+  "files": [
+    "src/",
+    "!src/**/*.test.ts",
+    "!src/**/node_modules/",
+    "index.ts",
+    "openclaw.plugin.json",
+    "README.md",
+    "README.zh_CN.md",
+    "CHANGELOG.md",
+    "CHANGELOG.zh_CN.md"
+  ],
+  "scripts": {
+    "test": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "build": "node build.cjs",
+    "prepublishOnly": "npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "qrcode-terminal": "0.12.0",
+    "zod": "4.3.6",
+    "socket.io-client": "^4.7.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.1.0",
+    "openclaw": "2026.3.23",
+    "silk-wasm": "^3.7.1",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "channel": {
+      "id": "openclaw-p2p-weixin",
+      "label": "openclaw-p2p-weixin",
+      "selectionLabel": "openclaw-p2p-weixin",
+      "docsPath": "/channels/openclaw-p2p-weixin",
+      "docsLabel": "openclaw-p2p-weixin",
+      "blurb": "P2P Weixin channel",
+      "order": 75
+    },
+    "install": {
+      "npmSpec": "@jiademin/p2p-weixin-channel",  
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.3.22"
+    }
+  },
+  "ilink_appid": "bot"
+}

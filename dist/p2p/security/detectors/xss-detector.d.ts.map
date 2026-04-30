@@ -1,0 +1,1 @@
+{"version":3,"file":"xss-detector.d.ts","sourceRoot":"","sources":["../../../../src/p2p/security/detectors/xss-detector.ts"],"names":[],"mappings":"AAAA;;;;;;;;;;GAUG;AAEH,OAAO,KAAK,EAAE,kBAAkB,EAAc,MAAM,aAAa,CAAC;AAGlE,qBAAa,WAAW;IACtB;;OAEG;IACH,MAAM,CAAC,MAAM,CACX,UAAU,EAAE,MAAM,EAClB,YAAY,EAAE,MAAM,EACpB,QAAQ,EAAE,MAAM,GACf,kBAAkB,GAAG,IAAI;CAqJ7B"}

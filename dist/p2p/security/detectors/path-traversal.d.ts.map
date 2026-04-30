@@ -1,0 +1,1 @@
+{"version":3,"file":"path-traversal.d.ts","sourceRoot":"","sources":["../../../../src/p2p/security/detectors/path-traversal.ts"],"names":[],"mappings":"AAAA;;;;;;;;;;GAUG;AAEH,OAAO,KAAK,EAAE,kBAAkB,EAAc,MAAM,aAAa,CAAC;AAGlE,qBAAa,qBAAqB;IAChC;;OAEG;IACH,MAAM,CAAC,MAAM,CAAC,UAAU,EAAE,MAAM,EAAE,YAAY,EAAE,MAAM,GAAG,kBAAkB,GAAG,IAAI;CA4GnF"}
